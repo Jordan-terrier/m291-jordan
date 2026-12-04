@@ -6,10 +6,10 @@
   <title>VISIT — Où partir ?</title>
   <meta name="description" content="Trouve et compare des destinations de voyage selon ton budget, ta saison et le type de voyage.">
   <link rel="icon" href="icones/globe.svg" type="image/svg+xml">
-  <!-- 2 polices maximum : Instrument Serif (titres) + Inter (texte) -->
+  <!-- 2 polices maximum : Fraunces (titres) + Karla (texte) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Karla:wght@400;600;700&display=swap">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -34,21 +34,48 @@
 
     <!-- ===== ÉCRAN 1 : LISTE (recherche + filtres actifs) ===== -->
     <section id="vue-liste" class="vue" aria-labelledby="titre-liste">
-      <h1 id="titre-liste">Trouve la destination qui te correspond</h1>
-      <p class="intro">Choisis ton budget, ta saison et le type de voyage. Garde tes préférées de côté pour les comparer.</p>
+      <div class="accueil">
+        <p class="surtitre">Plus de 100 destinations, du Jura au Japon</p>
+        <h1 id="titre-liste">Où pars-tu cette fois&nbsp;?</h1>
+        <p class="intro">Pars de ce que tu sais : ton budget, tes vacances, ton envie. On te propose des destinations réalistes, tu gardes tes préférées et tu compares.</p>
 
-      <div class="recherche">
-        <label for="recherche">Rechercher</label>
-        <div class="champ-recherche">
-          <img src="icones/loupe.svg" alt="" width="20" height="20">
-          <input id="recherche" type="search" placeholder="Ville ou pays…" autocomplete="off">
+        <div class="recherche">
+          <label for="recherche">Rechercher</label>
+          <div class="champ-recherche">
+            <img src="icones/loupe.svg" alt="" width="20" height="20">
+            <input id="recherche" type="search" placeholder="Ville ou pays… ex. Lisbonne, Italie" autocomplete="off" list="suggestions">
+            <datalist id="suggestions"></datalist>
+          </div>
         </div>
       </div>
+
+      <!-- Propositions : un clic = une combinaison de filtres toute prête -->
+      <section class="idees" aria-labelledby="titre-idees">
+        <h2 id="titre-idees" class="titre-section">Des idées pour toi</h2>
+        <ul class="liste-idees">
+          <li><button type="button" class="idee" data-idee="plage-ete"><span aria-hidden="true">☀️</span> Plage cet été</button></li>
+          <li><button type="button" class="idee" data-idee="montagne-hiver"><span aria-hidden="true">❄️</span> Montagne en hiver</button></li>
+          <li><button type="button" class="idee" data-idee="petit-budget"><span aria-hidden="true">💸</span> Petit budget (≤ 400 CHF)</button></li>
+          <li><button type="button" class="idee" data-idee="tout-pres"><span aria-hidden="true">🚆</span> Week-end tout près</button></li>
+          <li><button type="button" class="idee" data-idee="city-trip"><span aria-hidden="true">🏙️</span> City-trip</button></li>
+          <li><button type="button" class="idee" data-idee="nature"><span aria-hidden="true">🌿</span> Nature et grand air</button></li>
+          <li><button type="button" class="idee" data-idee="grand-voyage"><span aria-hidden="true">✈️</span> Le grand voyage</button></li>
+        </ul>
+      </section>
+
+      <!-- Coups de cœur (« Destinations populaires » du wireframe ordinateur) -->
+      <section id="coups-de-coeur" class="coups-de-coeur" aria-labelledby="titre-coups">
+        <h2 id="titre-coups" class="titre-section">Nos coups de cœur</h2>
+        <ul id="liste-coups" class="liste-coups"></ul>
+      </section>
 
       <div class="barre-filtres">
         <button type="button" id="bouton-filtres" class="bouton bouton-contour" aria-expanded="false" aria-controls="panneau-filtres">
           <img src="icones/filtre.svg" alt="" width="20" height="20">
           <span>Filtres (<span id="nb-filtres">0</span>)</span>
+        </button>
+        <button type="button" id="surprise" class="bouton bouton-doux">
+          <span aria-hidden="true">🎲</span> Surprends-moi
         </button>
         <ul id="puces" class="puces" aria-label="Filtres actifs"></ul>
       </div>
@@ -105,6 +132,7 @@
               <option value="500">Moins de 500 km</option>
               <option value="1500">Moins de 1500 km</option>
               <option value="3000">Moins de 3000 km</option>
+              <option value="7000">Moins de 7000 km</option>
             </select>
           </div>
 
@@ -115,6 +143,7 @@
         </form>
 
         <div class="resultats">
+          <h2 id="titre-resultats" class="titre-section" tabindex="-1">Toutes les destinations</h2>
           <div class="entete-resultats">
             <p id="nb-resultats" class="nb-resultats" aria-live="polite"></p>
             <label class="tri">Trier :

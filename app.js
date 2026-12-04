@@ -13,6 +13,7 @@ let destinations = [];          // la pile chargée depuis data.json (+ les ajou
 let favoris = lireFavoris();    // les id gardés de côté (sauvés dans le navigateur)
 let aComparer = [];             // les id cochés dans la page Favoris
 let dernierAjout = null;        // id de la destination ajoutée (pour la faire arriver en fondu)
+let resultatsActuels = [];      // ce qui est affiché en ce moment (pour « Surprends-moi »)
 
 const BUDGET_MAX = 3000;        // tout en haut du curseur = « peu importe »
 
@@ -52,10 +53,18 @@ async function charger() {
     destinations = await reponse.json();
     console.log(destinations);
     statut.textContent = "";
+    remplirSuggestions();
+    afficherCoupsDeCoeur();
     appliquer(true);                // true = les cartes arrivent en fondu
   } catch (erreur) {
     zone.textContent = "";
-    statut.textContent = "Erreur : impossible de charger les destinations. Vérifie ta connexion, puis recharge la page.";
+    if (location.protocol === "file:") {
+      // Double-clic sur index.html : le navigateur interdit à fetch de lire un autre fichier
+      statut.textContent = "Erreur : la page est ouverte en double-clic, alors le navigateur bloque la lecture de data.json. " +
+        "Ouvre l'app avec Live Server dans VS Code (clic droit sur index.html → Open with Live Server) ou à son adresse GitHub Pages.";
+    } else {
+      statut.textContent = "Erreur : impossible de charger les destinations. Vérifie ta connexion, puis recharge la page.";
+    }
     statut.classList.add("statut-erreur");
     document.getElementById("nb-resultats").textContent = "";
     console.log(erreur);
@@ -127,7 +136,7 @@ function lireFiltres() {
 }
 
 function correspond(d, f) {
-  if (f.texte !== "" && !simplifier(d.nom + " " + d.pays).includes(f.texte)) return false;
+  if (f.texte !== "" && !simplifier(d.nom + ", " + d.pays).includes(f.texte)) return false;
   if (f.budget < BUDGET_MAX && d.budget > f.budget) return false;
   if (f.saisons.length > 0 && !d.saisons.some(function (s) { return f.saisons.includes(s); })) return false;
   if (f.duree !== "" && d.duree !== f.duree) return false;
@@ -209,6 +218,7 @@ function appliquer(animer) {
   const f = lireFiltres();
   const resultats = destinations.filter(function (d) { return correspond(d, f); });
   trier(resultats);
+  resultatsActuels = resultats;
 
   afficher(resultats, animer);
 
@@ -218,6 +228,9 @@ function appliquer(animer) {
   document.getElementById("budget-sortie").textContent = f.budget < BUDGET_MAX ? f.budget + " CHF" : "Peu importe";
 
   const n = resultats.length;
+  const cherche = f.texte !== "" || actifs.length > 0;
+  document.getElementById("titre-resultats").textContent = cherche ? "Tes résultats" : "Toutes les destinations";
+  document.getElementById("coups-de-coeur").hidden = cherche;
   document.getElementById("nb-resultats").textContent =
     n + (n > 1 ? " résultats" : " résultat") + " sur " + destinations.length;
   document.getElementById("voir-resultats").textContent =
@@ -242,7 +255,7 @@ function creerCarte(d, animer) {
   const carte = el("article", "carte");
   if (animer) carte.classList.add("arrivee");
 
-  const photo = el("div", "photo");
+  const photo = el("div", "photo photo-" + d.type);
   photo.appendChild(icone(d.type, 32));
 
   const corps = el("div", "carte-corps");
@@ -320,6 +333,80 @@ function expliquerVide(f, actifs) {
     raison.textContent = "Plusieurs filtres bloquent en même temps. Réinitialise les filtres pour repartir de toutes les destinations.";
   }
 }
+
+
+// ---------- 6 bis. Propositions : suggestions, coups de cœur, idées, surprise ----------
+
+// La liste qui s'ouvre sous le champ de recherche (<datalist>) : « Lisbonne, Portugal », « Italie »…
+function remplirSuggestions() {
+  const liste = document.getElementById("suggestions");
+  liste.textContent = "";
+  const textes = new Set();
+  for (const d of destinations) {
+    textes.add(d.nom + ", " + d.pays);
+    textes.add(d.pays);
+  }
+  for (const texte of Array.from(textes).sort(function (a, b) { return a.localeCompare(b, "fr"); })) {
+    const option = document.createElement("option");
+    option.value = texte;
+    liste.appendChild(option);
+  }
+}
+
+// Les destinations marquées "populaire": true dans data.json, en grandes cartes qu'on fait défiler
+function afficherCoupsDeCoeur() {
+  const ul = document.getElementById("liste-coups");
+  ul.textContent = "";
+  const populaires = destinations.filter(function (d) { return d.populaire; });
+  for (const d of populaires) {
+    const li = document.createElement("li");
+    const bouton = el("button", "coup photo-" + d.type);
+    bouton.type = "button";
+    bouton.appendChild(icone(d.type, 40));
+    bouton.appendChild(el("span", "coup-nom", d.nom));
+    bouton.appendChild(el("span", "coup-meta", d.pays + " · dès " + d.budget + " CHF"));
+    bouton.addEventListener("click", function () { ouvrirDetail(d); });
+    li.appendChild(bouton);
+    ul.appendChild(li);
+  }
+}
+
+// Chaque idée = une combinaison de filtres toute prête
+const IDEES = {
+  "plage-ete": { types: ["plage"], saisons: ["ete"] },
+  "montagne-hiver": { types: ["montagne"], saisons: ["hiver"] },
+  "petit-budget": { budget: 400 },
+  "tout-pres": { duree: "weekend", distance: "500" },
+  "city-trip": { types: ["ville"], duree: "weekend" },
+  "nature": { types: ["nature"] },
+  "grand-voyage": { duree: "long" }
+};
+
+function appliquerIdee(nom) {
+  const idee = IDEES[nom];
+  panneau.reset();
+  champ.value = "";
+  if (idee.budget) panneau.elements.budget.value = idee.budget;
+  if (idee.duree) panneau.querySelector('input[name="duree"][value="' + idee.duree + '"]').checked = true;
+  if (idee.distance) panneau.elements.distance.value = idee.distance;
+  for (const s of idee.saisons || []) panneau.querySelector('input[name="saison"][value="' + s + '"]').checked = true;
+  for (const t of idee.types || []) panneau.querySelector('input[name="type"][value="' + t + '"]').checked = true;
+  appliquer(true);
+  const titre = document.getElementById("titre-resultats");
+  titre.scrollIntoView({ behavior: "smooth", block: "start" });
+  titre.focus({ preventScroll: true });
+}
+
+for (const bouton of document.querySelectorAll(".idee")) {
+  bouton.addEventListener("click", function () { appliquerIdee(bouton.dataset.idee); });
+}
+
+// « Surprends-moi » : une destination au hasard parmi celles qui correspondent aux filtres
+document.getElementById("surprise").addEventListener("click", function () {
+  if (resultatsActuels.length === 0) return;
+  const hasard = Math.floor(Math.random() * resultatsActuels.length);
+  ouvrirDetail(resultatsActuels[hasard]);
+});
 
 
 // ---------- 7. Favoris (gardés dans le navigateur) ----------
@@ -431,7 +518,7 @@ function afficherFavoris() {
     // 3 destinations maximum dans le tableau
     if (!coche.checked && aComparer.length >= 3) coche.disabled = true;
 
-    const photo = el("div", "photo");
+    const photo = el("div", "photo photo-" + d.type);
     photo.appendChild(icone(d.type, 26));
 
     const texte = el("div", "");
@@ -518,7 +605,7 @@ function ouvrirDetail(d) {
   const contenu = document.getElementById("detail-contenu");
   contenu.textContent = "";
 
-  const photo = el("div", "detail-photo");
+  const photo = el("div", "detail-photo photo-" + d.type);
   photo.appendChild(icone(d.type, 56));
   contenu.appendChild(photo);
 
