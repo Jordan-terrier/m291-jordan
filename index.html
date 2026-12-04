@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VISIT — Où partir ?</title>
+  <meta name="description" content="Trouve et compare des destinations de voyage selon ton budget, ta saison et le type de voyage.">
+  <link rel="icon" href="icones/globe.svg" type="image/svg+xml">
+  <!-- 2 polices maximum : Instrument Serif (titres) + Inter (texte) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="evitement" href="#contenu">Aller au contenu</a>
+
+  <!-- ===== EN-TÊTE ===== -->
+  <header class="top">
+    <a class="marque" href="#">
+      <img src="icones/globe.svg" alt="" width="26" height="26">
+      VISIT <span class="marque-sous">· Où partir ?</span>
+    </a>
+    <nav class="nav-haut" aria-label="Navigation principale">
+      <a href="#" data-vue="liste" aria-current="page">Rechercher</a>
+      <a href="#favoris" data-vue="favoris">
+        <img src="icones/coeur.svg" alt="" width="20" height="20">
+        <span>Favoris (<span class="compteur-favoris">0</span>)</span>
+      </a>
+    </nav>
+  </header>
+
+  <main id="contenu">
+
+    <!-- ===== ÉCRAN 1 : LISTE (recherche + filtres actifs) ===== -->
+    <section id="vue-liste" class="vue" aria-labelledby="titre-liste">
+      <h1 id="titre-liste">Trouve la destination qui te correspond</h1>
+      <p class="intro">Choisis ton budget, ta saison et le type de voyage. Garde tes préférées de côté pour les comparer.</p>
+
+      <div class="recherche">
+        <label for="recherche">Rechercher</label>
+        <div class="champ-recherche">
+          <img src="icones/loupe.svg" alt="" width="20" height="20">
+          <input id="recherche" type="search" placeholder="Ville ou pays…" autocomplete="off">
+        </div>
+      </div>
+
+      <div class="barre-filtres">
+        <button type="button" id="bouton-filtres" class="bouton bouton-contour" aria-expanded="false" aria-controls="panneau-filtres">
+          <img src="icones/filtre.svg" alt="" width="20" height="20">
+          <span>Filtres (<span id="nb-filtres">0</span>)</span>
+        </button>
+        <ul id="puces" class="puces" aria-label="Filtres actifs"></ul>
+      </div>
+
+      <div class="mise-en-page">
+
+        <!-- ===== ÉCRAN 2 : PANNEAU DES FILTRES ===== -->
+        <form id="panneau-filtres" class="panneau-filtres" aria-label="Filtres">
+          <div class="panneau-entete">
+            <h2>Filtres</h2>
+            <button type="button" id="fermer-filtres" class="bouton-icone" aria-label="Fermer les filtres">
+              <img src="icones/fermer.svg" alt="" width="22" height="22">
+            </button>
+          </div>
+
+          <div class="groupe">
+            <label for="budget" class="groupe-titre">Budget maximum</label>
+            <input id="budget" name="budget" type="range" min="200" max="3000" step="100" value="3000">
+            <p class="budget-valeurs"><span>200 CHF</span> <output id="budget-sortie" for="budget">Peu importe</output> <span>3000 CHF</span></p>
+          </div>
+
+          <fieldset class="groupe">
+            <legend class="groupe-titre">Saison</legend>
+            <div class="grille-choix">
+              <label><input type="checkbox" name="saison" value="printemps"> Printemps</label>
+              <label><input type="checkbox" name="saison" value="ete"> Été</label>
+              <label><input type="checkbox" name="saison" value="automne"> Automne</label>
+              <label><input type="checkbox" name="saison" value="hiver"> Hiver</label>
+            </div>
+          </fieldset>
+
+          <fieldset class="groupe">
+            <legend class="groupe-titre">Durée</legend>
+            <label><input type="radio" name="duree" value="" checked> Peu importe</label>
+            <label><input type="radio" name="duree" value="weekend"> Week-end (1 à 5 jours)</label>
+            <label><input type="radio" name="duree" value="semaine"> Une semaine</label>
+            <label><input type="radio" name="duree" value="long"> Deux semaines et plus</label>
+          </fieldset>
+
+          <fieldset class="groupe">
+            <legend class="groupe-titre">Type de voyage</legend>
+            <div class="grille-choix">
+              <label><input type="checkbox" name="type" value="plage"> Plage</label>
+              <label><input type="checkbox" name="type" value="montagne"> Montagne</label>
+              <label><input type="checkbox" name="type" value="ville"> Ville</label>
+              <label><input type="checkbox" name="type" value="nature"> Nature</label>
+            </div>
+          </fieldset>
+
+          <div class="groupe">
+            <label for="distance" class="groupe-titre">Distance depuis la Suisse romande</label>
+            <select id="distance" name="distance">
+              <option value="0">Peu importe</option>
+              <option value="500">Moins de 500 km</option>
+              <option value="1500">Moins de 1500 km</option>
+              <option value="3000">Moins de 3000 km</option>
+            </select>
+          </div>
+
+          <div class="panneau-actions">
+            <button type="button" id="reinitialiser" class="bouton bouton-contour">Réinitialiser</button>
+            <button type="button" id="voir-resultats" class="bouton">Voir les résultats</button>
+          </div>
+        </form>
+
+        <div class="resultats">
+          <div class="entete-resultats">
+            <p id="nb-resultats" class="nb-resultats" aria-live="polite"></p>
+            <label class="tri">Trier :
+              <select id="tri">
+                <option value="budget">budget</option>
+                <option value="distance">distance</option>
+                <option value="nom">A – Z</option>
+              </select>
+            </label>
+          </div>
+
+          <p id="statut" role="status"></p>
+
+          <section class="liste" id="liste" aria-label="Destinations"></section>
+
+          <!-- ===== ÉCRAN 5 : AUCUN RÉSULTAT ===== -->
+          <div id="vide" class="vide" hidden>
+            <p><strong>Aucune destination ne correspond.</strong></p>
+            <p id="vide-raison"></p>
+            <div class="vide-actions">
+              <button type="button" id="vide-elargir" class="bouton" hidden>Élargir</button>
+              <button type="button" id="vide-reinitialiser" class="bouton bouton-contour">Réinitialiser les filtres</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ÉCRAN 4 : FAVORIS / COMPARAISON ===== -->
+    <section id="vue-favoris" class="vue" aria-labelledby="titre-favoris" hidden>
+      <div class="entete-favoris">
+        <h1 id="titre-favoris">Mes favoris (<span class="compteur-favoris">0</span>)</h1>
+        <button type="button" id="bouton-ajouter" class="bouton bouton-contour" aria-expanded="false" aria-controls="zone-formulaire">+ Ajouter</button>
+      </div>
+
+      <!-- Formulaire du brief : ajouter une destination qu'un·e ami·e m'a conseillée -->
+      <section id="zone-formulaire" class="zone-formulaire" aria-labelledby="titre-formulaire" hidden>
+        <h2 id="titre-formulaire">Ajouter une destination</h2>
+        <p class="aide">Une idée qu'on t'a conseillée ? Ajoute-la : elle apparaît en tête de la liste. Les champs marqués * sont obligatoires.</p>
+        <form id="formulaire" novalidate>
+          <div class="champ">
+            <label for="nom">Nom de la destination *</label>
+            <input id="nom" name="nom" type="text" autocomplete="off">
+          </div>
+          <div class="champ">
+            <label for="pays">Pays *</label>
+            <input id="pays" name="pays" type="text" autocomplete="off">
+          </div>
+          <div class="champ">
+            <label for="type-ajout">Type de voyage *</label>
+            <select id="type-ajout" name="type">
+              <option value="">— Choisir —</option>
+              <option value="plage">Plage</option>
+              <option value="montagne">Montagne</option>
+              <option value="ville">Ville</option>
+              <option value="nature">Nature</option>
+            </select>
+          </div>
+          <div class="champ">
+            <label for="budget-ajout">Budget de départ en CHF *</label>
+            <input id="budget-ajout" name="budget" type="number" inputmode="numeric" min="50" max="5000" step="1">
+          </div>
+          <div id="erreurs" class="erreurs" role="alert"></div>
+          <p id="succes" class="succes" role="status"></p>
+          <button type="submit" class="bouton">Ajouter la destination</button>
+        </form>
+      </section>
+
+      <p class="intro">Coche 2 ou 3 destinations pour les comparer.</p>
+      <ul id="liste-favoris" class="liste-favoris"></ul>
+      <p id="favoris-vide" class="vide" hidden>Tu n'as pas encore de favori. Touche le cœur d'une destination dans la liste pour la garder ici.</p>
+
+      <section id="comparaison" class="comparaison" aria-labelledby="titre-comparaison" hidden>
+        <h2 id="titre-comparaison">Comparaison</h2>
+        <div class="tableau-defile">
+          <table id="tableau-comparaison"></table>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <!-- ===== ÉCRAN 3 : DÉTAIL D'UNE DESTINATION ===== -->
+  <dialog id="detail" class="detail" aria-labelledby="detail-titre">
+    <div class="detail-interieur">
+      <button type="button" id="fermer-detail" class="lien-retour">
+        <img src="icones/retour.svg" alt="" width="20" height="20"> Retour aux résultats
+      </button>
+      <div id="detail-contenu"></div>
+    </div>
+  </dialog>
+
+  <!-- Barre de navigation en bas (téléphone, atteignable au pouce) -->
+  <nav class="nav-bas" aria-label="Navigation mobile">
+    <a href="#" data-vue="liste" aria-current="page">
+      <img src="icones/loupe.svg" alt="" width="22" height="22"> Rechercher
+    </a>
+    <a href="#favoris" data-vue="favoris">
+      <img src="icones/coeur.svg" alt="" width="22" height="22"> <span>Favoris (<span class="compteur-favoris">0</span>)</span>
+    </a>
+  </nav>
+
+  <footer class="pied">
+    <p>VISIT · projet M291 de Jordan · données inventées, l'app informe, elle ne vend rien.</p>
+  </footer>
+
+  <!-- Architecture canonique du cours : un seul fichier JS, chargé après le HTML. -->
+  <script src="app.js" defer></script>
+</body>
+</html>
