@@ -9,7 +9,13 @@ Persona : Laura, 19 ans, apprentie, sur téléphone dans le bus (voir [`design/p
 - **Application :** https://jordan-terrier.github.io/m291-jordan/
 - **Page profil (e1-2b) :** https://jordan-terrier.github.io/m291-jordan/exercices/e1-2b_index.html
 
-> GitHub Pages : *Settings → Pages → Deploy from a branch → `main` / `(root)` → Save*. Les cartes viennent de `data.json` : il faut tester l'adresse en ligne (ou avec un petit serveur local), pas en double-clic, car le navigateur bloque `fetch` en `file://`.
+> GitHub Pages : *Settings → Pages → Deploy from a branch → `main` / `(root)` → Save*.
+
+### Comment ouvrir l'app
+
+Les cartes viennent de `data.json`, chargé avec `fetch`. **En double-clic sur `index.html`, le navigateur bloque `fetch`** (adresse `file://`) : la page affiche alors un message d'erreur qui explique quoi faire, et aucune carte. Il faut ouvrir l'app :
+- **en ligne**, à l'adresse GitHub Pages ci-dessus ;
+- **ou dans VS Code** avec l'extension *Live Server* : clic droit sur `index.html` → *Open with Live Server*.
 
 ---
 
@@ -17,7 +23,8 @@ Persona : Laura, 19 ans, apprentie, sur téléphone dans le bus (voir [`design/p
 
 | Écran du brief | Où dans le code | Ce qu'on peut faire |
 |---|---|---|
-| 1. Liste (recherche + filtres actifs) | `#vue-liste` | Taper un nom de ville ou de pays : la liste change à chaque lettre. Les filtres actifs s'affichent en puces, on les retire d'un geste (×). Trier par budget, distance ou A–Z. |
+| Accueil et propositions | `.accueil`, `.idees`, `#coups-de-coeur` | Un bandeau d'accueil, **7 idées en un clic** (Plage cet été, Montagne en hiver, Petit budget, Week-end tout près, City-trip, Nature, Le grand voyage), une rangée de **12 coups de cœur** qu'on fait défiler, et un bouton **« Surprends-moi »** qui ouvre une destination au hasard parmi les résultats. |
+| 1. Liste (recherche + filtres actifs) | `#vue-liste` | Taper un nom de ville ou de pays : la liste change à chaque lettre, et le champ **propose les noms** (`<datalist>`, 151 propositions). Les filtres actifs s'affichent en puces, on les retire d'un geste (×). Trier par budget, distance ou A–Z. |
 | 2. Filtres | `#panneau-filtres` | Budget max (curseur), saison, durée, type de voyage, distance. Sur téléphone, le panneau s'ouvre avec le bouton « Filtres (n) » ; sur ordinateur, il est toujours visible à gauche. |
 | 3. Détail d'une destination | `<dialog id="detail">` | Toucher une carte ouvre la fiche : budget, saison, durée, distance, type, description, « À voir sur place », boutons Ajouter aux favoris et Comparer. |
 | 4. Favoris / comparaison | `#vue-favoris` | Le cœur garde une destination de côté (sauvée dans le navigateur). On coche 2 ou 3 favoris : un tableau les compare et écrit « ✔ le moins cher » / « ✔ la plus proche ». |
@@ -38,13 +45,13 @@ data.json ──fetch──▶ destinations (tableau en mémoire) ──filtrer 
 |---|---|
 | `index.html` | Les 5 écrans (squelette du prof e3-1, complété). Charge `style.css` et `app.js` avec `defer`. |
 | `style.css` | Design tokens dans `:root` (palette de [`design/palette.md`](design/palette.md)), mobile d'abord, `@media (min-width: 900px)` pour l'ordinateur. |
-| `app.js` | Un seul fichier JS, sans module ni librairie. Sections numérotées : 1 boîtes · 3 fetch · 5 filtres · 6 affichage · 7 favoris · 8 comparaison · 9 détail · 10 navigation · 11 événements · 12 formulaire. |
-| `data.json` | 40 destinations (id, nom, pays, type, saisons, budget, budgetMax, duree, dureeConseillee, distance, description, aVoir). |
+| `app.js` | Un seul fichier JS, sans module ni librairie. Sections numérotées : 1 boîtes · 3 fetch · 5 filtres · 6 affichage · 6 bis propositions · 7 favoris · 8 comparaison · 9 détail · 10 navigation · 11 événements · 12 formulaire. |
+| `data.json` | **108 destinations** : 88 en Europe (dont 9 en Suisse), les autres dans le monde (Bali, Tokyo, New York, Costa Rica…). Étiquettes : id, nom, pays, type, saisons, budget, budgetMax, duree, dureeConseillee, distance, description, aVoir, populaire. |
 | `icones/*.svg` | 13 icônes SVG faites à la main (loupe, filtre, cœur, fermer, retour, globe, et une par type de voyage). |
 
 ### Les 3 micro-interactions (+1)
 
-1. **Hover des boutons et des cartes** (`transition` 0,2 s) — il dit : « je suis cliquable ». Sans lui, Laura ne voit pas que toute la ligne ouvre la fiche.
+1. **Hover des boutons et des cartes** (`transition` 0,2 s, la carte se soulève avec une ombre) — il dit : « je suis cliquable ». Sans lui, Laura ne voit pas que toute la carte ouvre la fiche.
 2. **Fondu des cartes à l'arrivée** (`@keyframes fondu`) — il dit : « la liste vient d'arriver ». La liste n'apparaît pas en claquant, et une destination ajoutée par le formulaire se voit tout de suite.
 3. **Feedback de clic sur le cœur et sur « Ajouter aux favoris »** (le cœur bat une fois, le bouton passe au vert « Dans mes favoris ✓ » pendant 1 s) — il dit : « c'est pris en compte ».
 4. **Skeleton de chargement** (rectangles gris qui pulsent) — il dit : « ça charge encore, l'app n'est pas morte ».
@@ -53,10 +60,14 @@ Bonus : `@media (prefers-reduced-motion: reduce)` coupe toutes les animations po
 
 ### Écarts avec la maquette Sobre (et pourquoi)
 
+- **Couleurs et polices de la maquette Chaleureuse** (ivoire, terracotta, Fraunces + Karla) sur la structure Sobre : en vrai, l'ardoise et le gris rendaient l'app froide, alors que le pitch veut « donner envie de partir ». Tous les contrastes restent AA (voir [`design/palette.md`](design/palette.md)).
+- **Lignes devenues des cartes blanches arrondies** avec une ombre légère : chaque destination se détache mieux du fond ivoire.
+- **Bandeau d'accueil, idées en un clic et coups de cœur** : repris de la section « Destinations populaires » du wireframe ordinateur. Laura ne sait pas toujours où aller : on lui propose des pistes avant même qu'elle tape.
+
 - **Champ de recherche avec une bordure complète** au lieu d'un simple trait : corrigé après la critique e2-6 et les contrastes s08 (`#8A8A83`, 3,32:1).
 - **Texte atténué foncé** de `#6E6E68` à `#5C5C56` (4,91:1 → 6,44:1) pour être lisible dehors sur téléphone.
 - **Puces de filtres actifs cliquables (×)** reprises de la maquette Audacieuse, comme prévu dans [`design/critique_et_choix.md`](design/critique_et_choix.md).
-- **Pas de vraies photos** : à la place, un bloc gris avec l'icône du type de voyage. Les photos libres de droits alourdiraient le projet et le brief dit « jamais au détriment des informations chiffrées ».
+- **Pas de vraies photos** : à la place, un bloc en dégradé de couleur (turquoise pour la plage, bleu-gris pour la montagne, terracotta pour la ville, vert pour la nature) avec l'icône du type de voyage. Les photos libres de droits alourdiraient le projet et le brief dit « jamais au détriment des informations chiffrées ».
 - **Cœur sur chaque ligne** de la liste : pas dans la maquette, ajouté pour garder une destination de côté sans ouvrir la fiche (tâche n°1 du flow plus courte).
 - **Pas de « charger la suite » / pagination** : 40 destinations tiennent dans une liste qu'on filtre.
 
@@ -74,7 +85,7 @@ Contrastes AA partout (tableau dans [`design/contraste.md`](design/contraste.md)
 | Cartes chargées depuis `data.json` par `fetch` | fait | Changer un nom dans `data.json`, push, recharger : la carte change. |
 | HTML, CSS, JS seuls (pas de Bootstrap, React, Sass) | fait | Aucun framework ; seules les 2 polices Google Fonts sont chargées. |
 | Conforme à la maquette, écarts expliqués | fait | Section « Écarts » ci-dessus. |
-| `data.json` ≥ 30 fiches | fait | 40 fiches, JSON valide. |
+| `data.json` ≥ 30 fiches | fait | 108 fiches, JSON valide. |
 | Recherche ou filtre | fait | Taper « xyz » → message ; taper « lisb » → Lisbonne. |
 | Formulaire validé, erreurs dans `#erreurs`, pas d'alert | fait | Envoyer le formulaire vide → 4 phrases dans la page. |
 | ≥ 3 micro-interactions | fait | Section « micro-interactions » ci-dessus. |
@@ -108,6 +119,13 @@ Le code de l'app et les corrections des exercices ont été produits avec **Clau
 - **Ce que j'ai demandé :** filtrer à chaque lettre (`input`) sans relancer `fetch`, filtres du brief, et un message qui dit quel filtre bloque. Formulaire avec `preventDefault`, `FormData`, erreurs dans `#erreurs`, pas d'`alert`.
 - **Ce que l'IA a rendu de faux ou d'inutile :** (a) en tapant « tromso », Tromsø n'était pas trouvée : `normalize("NFD")` enlève les accents mais pas le « ø » ; (b) si le mot tapé ne trouvait rien **et** qu'un filtre était actif, le message disait « plusieurs filtres bloquent » au lieu de parler de la recherche.
 - **Ce que j'ai corrigé :** ajout de `.replace(/ø/g, "o")` dans `simplifier()` et réécriture de `expliquerVide()` pour parler de la recherche quand aucun filtre ne débloque la liste (`app.js`). Testé : « xyz » → message, « tromso » → Tromsø.
+
+### 4. Rendre l'app plus utilisable et plus chaleureuse (sprint 2)
+- **Outil et date :** Claude Code, décembre 2026
+- **Ce que j'ai demandé :** « il n'y a rien qu'on peut sélectionner et il n'y a pas de proposition dans mon application. Ajoute des destinations pour qu'elle paraisse réaliste et utilisable, avec un peu plus de design pour qu'elle soit moins neutre et plus chaleureuse. »
+- **Ce que l'IA a trouvé :** rien ne s'affichait parce que j'ouvrais `index.html` en **double-clic** : le navigateur bloque `fetch("data.json")` en `file://`, et l'ancien message d'erreur parlait seulement de « connexion ».
+- **Ce que l'IA a rendu de faux ou d'inutile :** le cœur plein restait gris-bleu (ancienne couleur écrite dans `coeur-plein.svg`), la photo de la fiche détail restait beige (la règle `.detail-photo` écrasait le dégradé), et le « ? » du titre passait seul à la ligne sur téléphone.
+- **Ce que j'ai corrigé :** couleur du SVG, suppression du `background` dans `.detail-photo`, espace insécable avant le « ? » (`&nbsp;`), message d'erreur spécial quand la page est ouverte en `file://`. Testé à 375 px et 1280 px : les 7 idées, la recherche « Lisbonne, Portugal » choisie dans les propositions, « Surprends-moi ».
 
 ---
 
@@ -145,7 +163,7 @@ Le code de l'app et les corrections des exercices ont été produits avec **Clau
 | Fiche | Ce qui a été fait |
 |---|---|
 | e3-1 Maquette en vrai | `index.html` + `style.css` : tokens `:root`, écran liste Sobre, header, footer, barre du bas. |
-| e3-2 Ma base JSON | `data.json` : 40 fiches. |
+| e3-2 Ma base JSON | `data.json` : 108 fiches. |
 | e3-3 Fetch et cartes | `charger()` dans `app.js` : `fetch("data.json")`, skeleton pendant le chargement, message d'erreur dans `#statut`. |
 | e3-4 Recherche et formulaire | Recherche à chaque lettre, panneau de filtres, puces, message 0 résultat, formulaire « Ajouter une destination » avec 4 règles. |
 | e3-5 Micro-interactions | Hover, fondu, feedback de clic, skeleton, `prefers-reduced-motion`. |
