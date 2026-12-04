@@ -1,0 +1,841 @@
+[
+  {
+    "id": 1,
+    "nom": "Zermatt",
+    "pays": "Suisse",
+    "type": "montagne",
+    "saisons": [
+      "hiver",
+      "ete"
+    ],
+    "budget": 320,
+    "budgetMax": 900,
+    "duree": "weekend",
+    "dureeConseillee": "2 à 5 jours",
+    "distance": 180,
+    "description": "Village sans voitures au pied du Cervin. Pistes de ski l'hiver, randonnées et lacs d'altitude l'été. Idéal pour un premier séjour en montagne sans quitter la Suisse.",
+    "aVoir": [
+      "Le Cervin depuis le Gornergrat",
+      "Le sentier des 5 lacs",
+      "Le vieux village et ses raccards"
+    ]
+  },
+  {
+    "id": 2,
+    "nom": "Innsbruck",
+    "pays": "Autriche",
+    "type": "montagne",
+    "saisons": [
+      "ete",
+      "hiver"
+    ],
+    "budget": 390,
+    "budgetMax": 950,
+    "duree": "semaine",
+    "dureeConseillee": "3 à 6 jours",
+    "distance": 420,
+    "description": "Une vraie ville entourée de sommets : on prend le funiculaire depuis le centre et on est en altitude en vingt minutes. Bon compromis ville et montagne.",
+    "aVoir": [
+      "La Nordkette en funiculaire",
+      "Le Petit toit d'or",
+      "Le tremplin du Bergisel"
+    ]
+  },
+  {
+    "id": 3,
+    "nom": "Lisbonne",
+    "pays": "Portugal",
+    "type": "ville",
+    "saisons": [
+      "printemps",
+      "automne"
+    ],
+    "budget": 480,
+    "budgetMax": 900,
+    "duree": "semaine",
+    "dureeConseillee": "4 à 7 jours",
+    "distance": 2200,
+    "description": "Ville lumineuse sur sept collines, avec des tramways jaunes et des miradouros partout. Les prix restent doux et on mange très bien pour pas cher.",
+    "aVoir": [
+      "Le quartier de l'Alfama",
+      "Le tram 28",
+      "La tour de Belém"
+    ]
+  },
+  {
+    "id": 4,
+    "nom": "Ljubljana",
+    "pays": "Slovénie",
+    "type": "ville",
+    "saisons": [
+      "printemps",
+      "ete"
+    ],
+    "budget": 350,
+    "budgetMax": 700,
+    "duree": "weekend",
+    "dureeConseillee": "2 à 4 jours",
+    "distance": 700,
+    "description": "Petite capitale verte et piétonne, posée le long d'une rivière. Calme, propre et pas chère, parfaite pour un week-end entre amis.",
+    "aVoir": [
+      "Le château de Ljubljana",
+      "Le Triple pont",
+      "Le lac de Bled à 1 h"
+    ]
+  },
+  {
+    "id": 5,
+    "nom": "Tromsø",
+    "pays": "Norvège",
+    "type": "nature",
+    "saisons": [
+      "hiver"
+    ],
+    "budget": 950,
+    "budgetMax": 1800,
+    "duree": "semaine",
+    "dureeConseillee": "5 à 8 jours",
+    "distance": 3100,
+    "description": "Au nord du cercle polaire : aurores boréales l'hiver, fjords et lumière bleue. Cher sur place, mais c'est le voyage d'une vie.",
+    "aVoir": [
+      "Les aurores boréales",
+      "La cathédrale arctique",
+      "Une sortie en chiens de traîneau"
+    ]
+  },
+  {
+    "id": 6,
+    "nom": "Barcelone",
+    "pays": "Espagne",
+    "type": "ville",
+    "saisons": [
+      "printemps",
+      "ete",
+      "automne"
+    ],
+    "budget": 420,
+    "budgetMax": 850,
+    "duree": "weekend",
+    "dureeConseillee": "3 à 5 jours",
+    "distance": 800,
+    "description": "Plage et grande ville au même endroit. Architecture de Gaudí, marchés et soirées qui finissent tard.",
+    "aVoir": [
+      "La Sagrada Família",
+      "Le parc Güell",
+      "La plage de la Barceloneta"
+    ]
+  },
+  {
+    "id": 7,
+    "nom": "Annecy",
+    "pays": "France",
+    "type": "nature",
+    "saisons": [
+      "printemps",
+      "ete"
+    ],
+    "budget": 200,
+    "budgetMax": 450,
+    "duree": "weekend",
+    "dureeConseillee": "1 à 3 jours",
+    "distance": 90,
+    "description": "Le lac le plus clair d'Europe, à une heure de Genève. Baignade, vélo autour du lac et vieille ville avec ses canaux.",
+    "aVoir": [
+      "Le tour du lac à vélo",
+      "Le palais de l'Isle",
+      "La plage d'Albigny"
+    ]
+  },
+  {
+    "id": 8,
+    "nom": "Nice",
+    "pays": "France",
+    "type": "plage",
+    "saisons": [
+      "printemps",
+      "ete"
+    ],
+    "budget": 380,
+    "budgetMax": 800,
+    "duree": "weekend",
+    "dureeConseillee": "3 à 5 jours",
+    "distance": 480,
+    "description": "La Méditerranée en train depuis la Suisse. Promenade des Anglais, vieille ville colorée et galets au soleil.",
+    "aVoir": [
+      "La promenade des Anglais",
+      "La colline du Château",
+      "Le marché du cours Saleya"
+    ]
+  },
+  {
+    "id": 9,
+    "nom": "Porto",
+    "pays": "Portugal",
+    "type": "ville",
+    "saisons": [
+      "printemps",
+      "automne"
+    ],
+    "budget": 450,
+    "budgetMax": 850,
+    "duree": "semaine",
+    "dureeConseillee": "4 à 6 jours",
+    "distance": 1700,
+    "description": "Ville de briques et d'azulejos au bord du Douro. Plus petite et plus calme que Lisbonne, avec les mêmes prix doux.",
+    "aVoir": [
+      "Le pont Dom-Luís I",
+      "La librairie Lello",
+      "Les quais de la Ribeira"
+    ]
+  },
+  {
+    "id": 10,
+    "nom": "Chania",
+    "pays": "Grèce",
+    "type": "plage",
+    "saisons": [
+      "ete",
+      "automne"
+    ],
+    "budget": 720,
+    "budgetMax": 1400,
+    "duree": "long",
+    "dureeConseillee": "10 à 14 jours",
+    "distance": 2400,
+    "description": "Port vénitien sur l'île de Crète, plages de sable rose et villages de montagne. On y reste longtemps sans s'ennuyer.",
+    "aVoir": [
+      "La plage d'Elafonissi",
+      "Le vieux port vénitien",
+      "Les gorges de Samaria"
+    ]
+  },
+  {
+    "id": 11,
+    "nom": "Split",
+    "pays": "Croatie",
+    "type": "plage",
+    "saisons": [
+      "ete"
+    ],
+    "budget": 560,
+    "budgetMax": 1100,
+    "duree": "semaine",
+    "dureeConseillee": "5 à 8 jours",
+    "distance": 1200,
+    "description": "Ville construite dans un palais romain, au départ des ferries pour les îles. Eau transparente et criques à pied.",
+    "aVoir": [
+      "Le palais de Dioclétien",
+      "La colline de Marjan",
+      "Une journée sur l'île de Hvar"
+    ]
+  },
+  {
+    "id": 12,
+    "nom": "Chamonix",
+    "pays": "France",
+    "type": "montagne",
+    "saisons": [
+      "hiver",
+      "ete"
+    ],
+    "budget": 280,
+    "budgetMax": 700,
+    "duree": "weekend",
+    "dureeConseillee": "2 à 4 jours",
+    "distance": 100,
+    "description": "Au pied du Mont-Blanc, à deux heures de Lausanne. Téléphériques spectaculaires et glaciers visibles depuis le village.",
+    "aVoir": [
+      "L'Aiguille du Midi",
+      "La Mer de Glace",
+      "Le lac Blanc"
+    ]
+  },
+  {
+    "id": 13,
+    "nom": "Cortina d'Ampezzo",
+    "pays": "Italie",
+    "type": "montagne",
+    "saisons": [
+      "ete",
+      "hiver"
+    ],
+    "budget": 520,
+    "budgetMax": 1100,
+    "duree": "semaine",
+    "dureeConseillee": "5 à 7 jours",
+    "distance": 520,
+    "description": "Au cœur des Dolomites : falaises roses au coucher du soleil, refuges où l'on mange des pâtes à 2000 m.",
+    "aVoir": [
+      "Les Tre Cime di Lavaredo",
+      "Le lac de Sorapis",
+      "La via ferrata Averau"
+    ]
+  },
+  {
+    "id": 14,
+    "nom": "Amsterdam",
+    "pays": "Pays-Bas",
+    "type": "ville",
+    "saisons": [
+      "printemps",
+      "ete"
+    ],
+    "budget": 460,
+    "budgetMax": 900,
+    "duree": "weekend",
+    "dureeConseillee": "3 à 4 jours",
+    "distance": 800,
+    "description": "Canaux, vélos et musées. Tout se fait à pied ou à vélo, et la ville est très vivante le soir.",
+    "aVoir": [
+      "Le Rijksmuseum",
+      "Le quartier du Jordaan",
+      "Une balade en bateau sur les canaux"
+    ]
+  },
+  {
+    "id": 15,
+    "nom": "Berlin",
+    "pays": "Allemagne",
+    "type": "ville",
+    "saisons": [
+      "printemps",
+      "ete",
+      "automne"
+    ],
+    "budget": 400,
+    "budgetMax": 800,
+    "duree": "weekend",
+    "dureeConseillee": "3 à 5 jours",
+    "distance": 900,
+    "description": "Capitale immense et pas chère, pleine d'histoire, de street art et de bons plans pour sortir.",
+    "aVoir": [
+      "La porte de Brandebourg",
+      "L'East Side Gallery",
+      "L'île aux Musées"
+    ]
+  },
+  {
+    "id": 16,
+    "nom": "Rome",
+    "pays": "Italie",
+    "type": "ville",
+    "saisons": [
+      "printemps",
+      "automne"
+    ],
+    "budget": 470,
+    "budgetMax": 950,
+    "duree": "semaine",
+    "dureeConseillee": "4 à 6 jours",
+    "distance": 850,
+    "description": "Musée à ciel ouvert : on tombe sur des ruines antiques à chaque coin de rue. Glaces et pizzas comprises.",
+    "aVoir": [
+      "Le Colisée",
+      "La fontaine de Trevi",
+      "Le quartier du Trastevere"
+    ]
+  },
+  {
+    "id": 17,
+    "nom": "Cinque Terre",
+    "pays": "Italie",
+    "type": "nature",
+    "saisons": [
+      "printemps",
+      "ete"
+    ],
+    "budget": 430,
+    "budgetMax": 850,
+    "duree": "weekend",
+    "dureeConseillee": "3 à 5 jours",
+    "distance": 450,
+    "description": "Cinq villages colorés accrochés aux falaises, reliés par des sentiers au-dessus de la mer.",
+    "aVoir": [
+      "Le sentier Azzurro",
+      "Le village de Manarola",
+      "Une baignade à Monterosso"
+    ]
+  },
+  {
+    "id": 18,
+    "nom": "Palma de Majorque",
+    "pays": "Espagne",
+    "type": "plage",
+    "saisons": [
+      "ete"
+    ],
+    "budget": 600,
+    "budgetMax": 1200,
+    "duree": "semaine",
+    "dureeConseillee": "6 à 8 jours",
+    "distance": 1100,
+    "description": "Grande île des Baléares : criques turquoise, cathédrale gothique et vols directs depuis Genève.",
+    "aVoir": [
+      "La cathédrale de Palma",
+      "La calanque de Caló des Moro",
+      "La Serra de Tramuntana"
+    ]
+  },
+  {
+    "id": 19,
+    "nom": "Reykjavik",
+    "pays": "Islande",
+    "type": "nature",
+    "saisons": [
+      "ete"
+    ],
+    "budget": 1500,
+    "budgetMax": 2800,
+    "duree": "long",
+    "dureeConseillee": "10 à 14 jours",
+    "distance": 2600,
+    "description": "Point de départ pour faire le tour de l'Islande : cascades, geysers et soleil de minuit en été.",
+    "aVoir": [
+      "Le Cercle d'or",
+      "Le lagon bleu",
+      "La cascade de Skógafoss"
+    ]
+  },
+  {
+    "id": 20,
+    "nom": "Inverness",
+    "pays": "Royaume-Uni",
+    "type": "nature",
+    "saisons": [
+      "ete"
+    ],
+    "budget": 900,
+    "budgetMax": 1600,
+    "duree": "semaine",
+    "dureeConseillee": "6 à 9 jours",
+    "distance": 1700,
+    "description": "Porte des Highlands écossais : lochs, châteaux en ruine et paysages verts à perte de vue.",
+    "aVoir": [
+      "Le Loch Ness",
+      "L'île de Skye",
+      "Le château d'Urquhart"
+    ]
+  },
+  {
+    "id": 21,
+    "nom": "Copenhague",
+    "pays": "Danemark",
+    "type": "ville",
+    "saisons": [
+      "ete"
+    ],
+    "budget": 620,
+    "budgetMax": 1100,
+    "duree": "weekend",
+    "dureeConseillee": "3 à 5 jours",
+    "distance": 1150,
+    "description": "Ville à vélo, design et bord de mer. Chère, mais on peut se baigner dans le port en été.",
+    "aVoir": [
+      "Le port coloré de Nyhavn",
+      "Les jardins de Tivoli",
+      "Le quartier de Christiania"
+    ]
+  },
+  {
+    "id": 22,
+    "nom": "Prague",
+    "pays": "Tchéquie",
+    "type": "ville",
+    "saisons": [
+      "printemps",
+      "automne",
+      "hiver"
+    ],
+    "budget": 380,
+    "budgetMax": 750,
+    "duree": "weekend",
+    "dureeConseillee": "3 à 4 jours",
+    "distance": 800,
+    "description": "Ville de conte avec ses toits rouges et son pont de pierre. Marchés de Noël magiques en hiver.",
+    "aVoir": [
+      "Le pont Charles",
+      "Le château de Prague",
+      "L'horloge astronomique"
+    ]
+  },
+  {
+    "id": 23,
+    "nom": "Budapest",
+    "pays": "Hongrie",
+    "type": "ville",
+    "saisons": [
+      "printemps",
+      "automne"
+    ],
+    "budget": 400,
+    "budgetMax": 800,
+    "duree": "weekend",
+    "dureeConseillee": "3 à 5 jours",
+    "distance": 1100,
+    "description": "Deux villes de part et d'autre du Danube, des bains thermaux en plein air et des prix très bas.",
+    "aVoir": [
+      "Les bains Széchenyi",
+      "Le Parlement",
+      "Le bastion des Pêcheurs"
+    ]
+  },
+  {
+    "id": 24,
+    "nom": "Cagliari",
+    "pays": "Italie",
+    "type": "plage",
+    "saisons": [
+      "ete"
+    ],
+    "budget": 650,
+    "budgetMax": 1300,
+    "duree": "semaine",
+    "dureeConseillee": "7 à 10 jours",
+    "distance": 900,
+    "description": "Capitale de la Sardaigne, entre plages sauvages et vieille ville perchée. Eau digne des Caraïbes.",
+    "aVoir": [
+      "La plage du Poetto",
+      "Le quartier du Castello",
+      "Les flamants roses de Molentargius"
+    ]
+  },
+  {
+    "id": 25,
+    "nom": "Ajaccio",
+    "pays": "France",
+    "type": "plage",
+    "saisons": [
+      "ete",
+      "automne"
+    ],
+    "budget": 620,
+    "budgetMax": 1200,
+    "duree": "semaine",
+    "dureeConseillee": "6 à 9 jours",
+    "distance": 750,
+    "description": "La Corse : mer, montagne et maquis sur la même île. On loue une voiture et on change de plage chaque jour.",
+    "aVoir": [
+      "Les îles Sanguinaires",
+      "Les calanques de Piana",
+      "La plage de Palombaggia"
+    ]
+  },
+  {
+    "id": 26,
+    "nom": "Lagos",
+    "pays": "Portugal",
+    "type": "plage",
+    "saisons": [
+      "printemps",
+      "ete",
+      "automne"
+    ],
+    "budget": 700,
+    "budgetMax": 1300,
+    "duree": "semaine",
+    "dureeConseillee": "7 à 10 jours",
+    "distance": 2100,
+    "description": "En Algarve, au sud du Portugal : falaises dorées, grottes marines et plages abritées.",
+    "aVoir": [
+      "La Ponta da Piedade",
+      "La grotte de Benagil",
+      "La plage de Dona Ana"
+    ]
+  },
+  {
+    "id": 27,
+    "nom": "Lofoten",
+    "pays": "Norvège",
+    "type": "nature",
+    "saisons": [
+      "ete"
+    ],
+    "budget": 1300,
+    "budgetMax": 2400,
+    "duree": "long",
+    "dureeConseillee": "10 à 12 jours",
+    "distance": 3000,
+    "description": "Archipel de pics plantés dans la mer, villages de pêcheurs en bois rouge et randonnées sous le soleil de minuit.",
+    "aVoir": [
+      "Le village de Reine",
+      "La randonnée du Reinebringen",
+      "La plage de Haukland"
+    ]
+  },
+  {
+    "id": 28,
+    "nom": "Rovaniemi",
+    "pays": "Finlande",
+    "type": "nature",
+    "saisons": [
+      "hiver"
+    ],
+    "budget": 1200,
+    "budgetMax": 2200,
+    "duree": "semaine",
+    "dureeConseillee": "5 à 7 jours",
+    "distance": 2900,
+    "description": "En Laponie, sur le cercle polaire : forêts enneigées, rennes et nuits à guetter les aurores.",
+    "aVoir": [
+      "Le village du père Noël",
+      "Une balade en raquettes",
+      "Le musée Arktikum"
+    ]
+  },
+  {
+    "id": 29,
+    "nom": "St-Moritz",
+    "pays": "Suisse",
+    "type": "montagne",
+    "saisons": [
+      "hiver",
+      "ete"
+    ],
+    "budget": 450,
+    "budgetMax": 1200,
+    "duree": "weekend",
+    "dureeConseillee": "2 à 4 jours",
+    "distance": 300,
+    "description": "Station chic de l'Engadine, mais on peut y aller simplement en train panoramique et profiter des lacs.",
+    "aVoir": [
+      "Le Bernina Express",
+      "Le lac de St-Moritz",
+      "Le Piz Nair"
+    ]
+  },
+  {
+    "id": 30,
+    "nom": "Grindelwald",
+    "pays": "Suisse",
+    "type": "montagne",
+    "saisons": [
+      "ete",
+      "hiver"
+    ],
+    "budget": 300,
+    "budgetMax": 800,
+    "duree": "weekend",
+    "dureeConseillee": "2 à 4 jours",
+    "distance": 130,
+    "description": "Face à l'Eiger, dans l'Oberland bernois. Chalets, prairies et sentiers faciles avec une vue énorme.",
+    "aVoir": [
+      "Le First Cliff Walk",
+      "Le lac Bachalpsee",
+      "La Jungfraujoch"
+    ]
+  },
+  {
+    "id": 31,
+    "nom": "Lugano",
+    "pays": "Suisse",
+    "type": "ville",
+    "saisons": [
+      "printemps",
+      "ete",
+      "automne"
+    ],
+    "budget": 250,
+    "budgetMax": 600,
+    "duree": "weekend",
+    "dureeConseillee": "2 à 3 jours",
+    "distance": 330,
+    "description": "Un air d'Italie sans passer la frontière : lac, palmiers et ruelles piétonnes au Tessin.",
+    "aVoir": [
+      "Le Monte San Salvatore",
+      "Le parc Ciani",
+      "Le village de Gandria"
+    ]
+  },
+  {
+    "id": 32,
+    "nom": "Gorges du Verdon",
+    "pays": "France",
+    "type": "nature",
+    "saisons": [
+      "printemps",
+      "ete"
+    ],
+    "budget": 380,
+    "budgetMax": 800,
+    "duree": "semaine",
+    "dureeConseillee": "4 à 6 jours",
+    "distance": 480,
+    "description": "Le grand canyon de l'Europe : eau turquoise, kayak et villages provençaux entourés de lavande.",
+    "aVoir": [
+      "Le lac de Sainte-Croix",
+      "Le sentier Blanc-Martel",
+      "Le village de Moustiers"
+    ]
+  },
+  {
+    "id": 33,
+    "nom": "Séville",
+    "pays": "Espagne",
+    "type": "ville",
+    "saisons": [
+      "printemps",
+      "automne"
+    ],
+    "budget": 520,
+    "budgetMax": 950,
+    "duree": "semaine",
+    "dureeConseillee": "4 à 6 jours",
+    "distance": 1900,
+    "description": "Capitale de l'Andalousie : patios fleuris, flamenco et orangers dans les rues. Évitez l'été, très chaud.",
+    "aVoir": [
+      "L'Alcázar royal",
+      "La place d'Espagne",
+      "La cathédrale et la Giralda"
+    ]
+  },
+  {
+    "id": 34,
+    "nom": "Marrakech",
+    "pays": "Maroc",
+    "type": "ville",
+    "saisons": [
+      "printemps",
+      "automne",
+      "hiver"
+    ],
+    "budget": 550,
+    "budgetMax": 1000,
+    "duree": "semaine",
+    "dureeConseillee": "5 à 7 jours",
+    "distance": 2400,
+    "description": "Souks, riads et place Jemaa el-Fna qui s'anime le soir. Dépaysement total à trois heures d'avion.",
+    "aVoir": [
+      "La place Jemaa el-Fna",
+      "Le jardin Majorelle",
+      "Les souks de la médina"
+    ]
+  },
+  {
+    "id": 35,
+    "nom": "Funchal",
+    "pays": "Portugal",
+    "type": "nature",
+    "saisons": [
+      "printemps",
+      "automne",
+      "hiver"
+    ],
+    "budget": 800,
+    "budgetMax": 1500,
+    "duree": "semaine",
+    "dureeConseillee": "7 à 10 jours",
+    "distance": 2800,
+    "description": "Capitale de Madère, île de printemps éternel. Randonnées le long des canaux et falaises vertes.",
+    "aVoir": [
+      "Les levadas",
+      "Le pic de l'Arieiro",
+      "Le jardin tropical du Monte"
+    ]
+  },
+  {
+    "id": 36,
+    "nom": "Tenerife",
+    "pays": "Espagne",
+    "type": "plage",
+    "saisons": [
+      "hiver",
+      "printemps"
+    ],
+    "budget": 750,
+    "budgetMax": 1400,
+    "duree": "semaine",
+    "dureeConseillee": "7 à 10 jours",
+    "distance": 3200,
+    "description": "Plages et volcan au large de l'Afrique : 22 degrés même en janvier.",
+    "aVoir": [
+      "Le volcan du Teide",
+      "Les falaises de Los Gigantes",
+      "Le village de Masca"
+    ]
+  },
+  {
+    "id": 37,
+    "nom": "La Valette",
+    "pays": "Malte",
+    "type": "plage",
+    "saisons": [
+      "printemps",
+      "ete",
+      "automne"
+    ],
+    "budget": 580,
+    "budgetMax": 1100,
+    "duree": "semaine",
+    "dureeConseillee": "5 à 8 jours",
+    "distance": 1600,
+    "description": "Petite île au milieu de la Méditerranée, histoire des chevaliers et eau limpide. On y parle anglais.",
+    "aVoir": [
+      "Le Blue Lagoon de Comino",
+      "Les remparts de La Valette",
+      "Le village de Marsaxlokk"
+    ]
+  },
+  {
+    "id": 38,
+    "nom": "Vienne",
+    "pays": "Autriche",
+    "type": "ville",
+    "saisons": [
+      "hiver",
+      "printemps"
+    ],
+    "budget": 430,
+    "budgetMax": 850,
+    "duree": "weekend",
+    "dureeConseillee": "3 à 4 jours",
+    "distance": 900,
+    "description": "Palais impériaux, cafés historiques et concerts classiques. Très belle sous la neige.",
+    "aVoir": [
+      "Le château de Schönbrunn",
+      "Le palais du Belvédère",
+      "Le Prater et sa grande roue"
+    ]
+  },
+  {
+    "id": 39,
+    "nom": "Fribourg-en-Brisgau",
+    "pays": "Allemagne",
+    "type": "nature",
+    "saisons": [
+      "ete",
+      "automne"
+    ],
+    "budget": 260,
+    "budgetMax": 600,
+    "duree": "weekend",
+    "dureeConseillee": "2 à 4 jours",
+    "distance": 220,
+    "description": "Ville étudiante à l'entrée de la Forêt-Noire : sentiers en forêt, lacs et gâteaux.",
+    "aVoir": [
+      "Le lac Titisee",
+      "La cathédrale de Fribourg",
+      "Le Schauinsland"
+    ]
+  },
+  {
+    "id": 40,
+    "nom": "Hallstatt",
+    "pays": "Autriche",
+    "type": "montagne",
+    "saisons": [
+      "ete",
+      "automne"
+    ],
+    "budget": 420,
+    "budgetMax": 900,
+    "duree": "weekend",
+    "dureeConseillee": "2 à 4 jours",
+    "distance": 620,
+    "description": "Village de carte postale au bord d'un lac, entouré de montagnes. Venir tôt le matin pour éviter la foule.",
+    "aVoir": [
+      "Le Skywalk de Hallstatt",
+      "La mine de sel",
+      "Le lac de Hallstatt en barque"
+    ]
+  }
+]
