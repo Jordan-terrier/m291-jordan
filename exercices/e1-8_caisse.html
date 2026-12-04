@@ -112,7 +112,7 @@ document.getElementById("vider").addEventListener("click", function () {
     }
 
     document.getElementById("frites").addEventListener("click", function () {
-      total = total + "6";
+      total = total + 6; // RÉPARÉ : un nombre, pas un texte
       document.getElementById("panier").textContent =
         document.getElementById("panier").textContent + "Frites ";
       montrer();
@@ -120,7 +120,7 @@ document.getElementById("vider").addEventListener("click", function () {
     });
 
     document.getElementById("boisson").addEventListener("click", function () {
-      total = total + "4";
+      total = total + 4; // RÉPARÉ : un nombre, pas un texte
       document.getElementById("panier").textContent =
         document.getElementById("panier").textContent + "Boisson ";
       montrer();
@@ -129,7 +129,7 @@ document.getElementById("vider").addEventListener("click", function () {
 
     document.getElementById("promo").addEventListener("click", function () {
       const code = document.getElementById("code").value;
-      if (code === "paleo") {
+      if (code.trim().toUpperCase() === "PALEO") { // RÉPARÉ : PALEO ou paleo
         total = 0;
         document.getElementById("panier").textContent = "";
         montrer();
@@ -138,8 +138,9 @@ document.getElementById("vider").addEventListener("click", function () {
     });
 
     document.getElementById("vider").addEventListener("click", function () {
+      total = 0; // RÉPARÉ : on vide aussi la boîte, pas seulement l'écran
       document.getElementById("panier").textContent = "";
-      document.getElementById("affiche").textContent = "0 CHF";
+      montrer();
       console.log("plateau vidé, total en mémoire :", total);
     });
   </script>
