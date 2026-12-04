@@ -16,9 +16,9 @@
 <!--[if gte mso 9]><xml>
 <mso:CustomDocumentProperties>
 <mso:xd_Signature msdt:dt="string"></mso:xd_Signature>
-<mso:display_urn_x003a_schemas-microsoft-com_x003a_office_x003a_office_x0023_Editor msdt:dt="string">Marc D�nervaud</mso:display_urn_x003a_schemas-microsoft-com_x003a_office_x003a_office_x0023_Editor>
+<mso:display_urn_x003a_schemas-microsoft-com_x003a_office_x003a_office_x0023_Editor msdt:dt="string">Marc D�nervaud</mso:display_urn_x003a_schemas-microsoft-com_x003a_office_x003a_office_x0023_Editor>
 <mso:Order msdt:dt="string">10534600.0000000</mso:Order>
-<mso:display_urn_x003a_schemas-microsoft-com_x003a_office_x003a_office_x0023_Author msdt:dt="string">Marc D�nervaud</mso:display_urn_x003a_schemas-microsoft-com_x003a_office_x003a_office_x0023_Author>
+<mso:display_urn_x003a_schemas-microsoft-com_x003a_office_x003a_office_x0023_Author msdt:dt="string">Marc D�nervaud</mso:display_urn_x003a_schemas-microsoft-com_x003a_office_x003a_office_x0023_Author>
 <mso:xd_ProgID msdt:dt="string"></mso:xd_ProgID>
 <mso:_ExtendedDescription msdt:dt="string"></mso:_ExtendedDescription>
 <mso:ComplianceAssetId msdt:dt="string"></mso:ComplianceAssetId>
@@ -37,16 +37,27 @@
     <p class="note">Livré par une IA. « Ça marche. » Vraiment ?</p>
     <p class="count" id="affiche">0</p>
     <button type="button" id="plus">+1</button>
+    <!-- Pour les rapides : un bouton Reset -->
+    <button type="button" id="reset">Reset</button>
   </main>
   <script>
     // Boîte « n » : le vrai compteur, en mémoire.
     let n = 0;
 
     const bouton = document.getElementById("plus");
+    const affiche = document.getElementById("affiche");
 
     bouton.addEventListener("click", function () {
       n = n + 1;
+      // CORRECTION : on recopie la boîte n vers l'écran (la « vitrine »).
+      affiche.textContent = n;
       console.log("n vaut maintenant", n);
+    });
+
+    // Pour les rapides : Reset remet la boîte ET l'écran à 0.
+    document.getElementById("reset").addEventListener("click", function () {
+      n = 0;
+      affiche.textContent = n;
     });
   </script>
 </body>
